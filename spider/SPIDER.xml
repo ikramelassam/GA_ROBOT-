@@ -1,0 +1,174 @@
+<mujoco model="SPIDER.SLDASM">
+  <compiler angle="radian" />
+  <size nkey="1" />
+  <asset>
+    <mesh name="base_link__vis0" file="meshes/base_link__vis0.stl" />
+    <mesh name="base_link__col0_0" file="meshes/base_link__col0_0.stl" />
+    <mesh name="base_link__col0_1" file="meshes/base_link__col0_1.stl" />
+    <mesh name="base_link__col0_2" file="meshes/base_link__col0_2.stl" />
+    <mesh name="base_link__col0_3" file="meshes/base_link__col0_3.stl" />
+    <mesh name="Coxa1__vis0" file="meshes/Coxa1__vis0.stl" />
+    <mesh name="Femur1__vis0" file="meshes/Femur1__vis0.stl" />
+    <mesh name="Tibia1__vis0" file="meshes/Tibia1__vis0.stl" />
+    <mesh name="Tibia1__col0_foot" file="meshes/Tibia1__col0_foot.stl" />
+    <mesh name="Coxa2__vis0" file="meshes/Coxa2__vis0.stl" />
+    <mesh name="Femur2__vis0" file="meshes/Femur2__vis0.stl" />
+    <mesh name="Tibia2__vis0" file="meshes/Tibia2__vis0.stl" />
+    <mesh name="Tibia2__col0_foot" file="meshes/Tibia2__col0_foot.stl" />
+    <mesh name="Coxa3__vis0" file="meshes/Coxa3__vis0.stl" />
+    <mesh name="Femur3__vis0" file="meshes/Femur3__vis0.stl" />
+    <mesh name="Tibia3__vis0" file="meshes/Tibia3__vis0.stl" />
+    <mesh name="Tibia3__col0_foot" file="meshes/Tibia3__col0_foot.stl" />
+    <mesh name="Coxa4__vis0" file="meshes/Coxa4__vis0.stl" />
+    <mesh name="Femur4__vis0" file="meshes/Femur4__vis0.stl" />
+    <mesh name="Tibia4__vis0" file="meshes/Tibia4__vis0.stl" />
+    <mesh name="Tibia4__col0_foot" file="meshes/Tibia4__col0_foot.stl" />
+  </asset>
+  <worldbody>
+    <geom name="floor" size="2 2 0.05" type="plane" rgba="0.25 0.28 0.32 1" />
+    <body name="base_link" pos="0 0 0.243283">
+      <inertial pos="0 0 -0.023152" quat="0.5 0.5 -0.5 0.5" mass="1.37" diaginertia="0.0037551 0.0026647 0.0016878" />
+      <joint type="free" />
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="base_link__vis0" />
+      <geom name="base_link_col_0_0" type="mesh" rgba="1 1 1 1" mesh="base_link__col0_0" />
+      <geom name="base_link_col_0_1" type="mesh" rgba="1 1 1 1" mesh="base_link__col0_1" />
+      <geom name="base_link_col_0_2" type="mesh" rgba="1 1 1 1" mesh="base_link__col0_2" />
+      <geom name="base_link_col_0_3" type="mesh" rgba="1 1 1 1" mesh="base_link__col0_3" />
+      <body name="Coxa1" pos="0.07855 -0.07855 -0.03161" quat="0.92388 0 0 -0.382683">
+        <inertial pos="0.0462255 0.000388209 0.000192416" quat="-0.0704128 0.698509 0.104527 0.704416" mass="0.307164" diaginertia="0.000322128 0.000264829 0.000135371" />
+        <joint name="Coxa1_Joint" pos="0 0 0" axis="0 0 1" range="-0.7853981633974483 0.7853981633974483" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="Coxa1__vis0" />
+        <body name="Femur1" pos="0.0853 0 0" quat="0.999979 0.00453821 -0.0045384 2.05967e-05">
+          <inertial pos="0.0919716 0.0130973 -0.000118882" quat="0.501989 0.497453 0.502539 0.497998" mass="0.254869" diaginertia="0.000500752 0.000495041 7.02474e-05" />
+          <joint name="Femur1_Joint" pos="0 0 0" axis="0 0.9999588083766394 -0.009076428260672668" range="0 1.570796326794897" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="Femur1__vis0" />
+          <body name="Tibia1" pos="0.14 0 0" quat="0.658004 -0.275987 0.64852 0.265113">
+            <inertial pos="0.0819565 0.013075 0.0149972" quat="-0.267614 0.646501 -0.273429 0.660043" mass="0.220002" diaginertia="0.00077004 0.000739422 9.48243e-05" />
+            <joint name="Tibia1_Joint" pos="0 0 0" axis="0 0.707239268822758 0.7069742687220312" range="0 3.141592653589793" ref="1.570796326794897" armature="0.003" frictionloss="0.1" damping="0.02" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="Tibia1__vis0" />
+            <geom name="Tibia1_col_foot0" type="mesh" rgba="1 1 1 1" mesh="Tibia1__col0_foot" />
+            <site name="FR" size="0.004" rgba="0 0 0 0" pos="0.2028476197085066 0.0167083998412925 0.01558943144453192" />
+          </body>
+        </body>
+      </body>
+      <body name="Coxa2" pos="0.07855 0.07855 -0.03161" quat="0.92388 0 0 0.382683">
+        <inertial pos="0.0462255 -0.000388175 0.000192416" quat="0.0704124 0.698509 -0.104527 0.704416" mass="0.307164" diaginertia="0.000322127 0.000264829 0.000135371" />
+        <joint name="Coxa2_Joint" pos="0 0 0" axis="0 0 1" range="-0.7853981633974483 0.7853981633974483" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0.501961 0 1" mesh="Coxa2__vis0" />
+        <body name="Femur2" pos="0.0853 0 0" quat="0.99997 -0.00545903 -0.00545935 -2.98037e-05">
+          <inertial pos="0.0919716 -0.0130971 -0.000143003" quat="0.497535 0.502997 0.496991 0.502447" mass="0.254869" diaginertia="0.000500752 0.000495041 7.02474e-05" />
+          <joint name="Femur2_Joint" pos="0 0 0" axis="0 0.9999403957226852 0.0109181043207991" range="0 1.570796326794897" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="Femur2__vis0" />
+          <body name="Tibia2" pos="0.14 0 0" quat="0.716799 0.296563 0.585731 -0.23488">
+            <inertial pos="0.0819565 -0.013247 0.0148449" quat="0.263873 0.648036 0.26961 0.661612" mass="0.220002" diaginertia="0.00077004 0.000739422 9.48243e-05" />
+            <joint name="Tibia2_Joint" pos="0 0 0" axis="0 0.7153580676986293 -0.6987580661276714" range="0 3.141592653589793" ref="1.396263401595464" armature="0.003" frictionloss="0.1" damping="0.02" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="Tibia2__vis0" />
+            <geom name="Tibia2_col_foot0" type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="Tibia2__col0_foot" />
+            <site name="FL" size="0.004" rgba="0 0 0 0" pos="0.2028787305065636 -0.01362435364420833 0.01280835147143586" />
+          </body>
+        </body>
+      </body>
+      <body name="Coxa3" pos="-0.07855 0.07855 -0.03161" quat="0 0.382683 0.92388 0">
+        <inertial pos="0.046135 -0.000387449 -0.000148532" quat="0.104524 0.704416 -0.070415 0.698509" mass="0.307767" diaginertia="0.000322147 0.000264841 0.000135383" />
+        <joint name="Coxa3_Joint" pos="0 0 0" axis="0 0 -1" range="-0.7853981633974483 0.7853981633974483" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0.501961 0 1" mesh="Coxa3__vis0" />
+        <body name="Femur3" pos="0.0853 0 0" quat="0.999982 0.0042709 0.00427105 -1.82416e-05">
+          <inertial pos="0.0919716 -0.0130974 0.000111879" quat="0.502406 0.498133 0.501856 0.497587" mass="0.254869" diaginertia="0.000500752 0.000495041 7.02474e-05" />
+          <joint name="Femur3_Joint" pos="0 0 0" axis="0 -0.9999635181960739 0.008541795884379063" range="0 1.570796326794897" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="Femur3__vis0" />
+          <body name="Tibia3" pos="0.14 0 0" quat="0.65825 -0.275883 -0.648272 -0.265214">
+            <inertial pos="0.0819565 -0.013075 -0.0149972" quat="-0.273429 0.660043 -0.267614 0.646501" mass="0.220002" diaginertia="0.00077004 0.000739422 9.48243e-05" />
+            <joint name="Tibia3_Joint" pos="0 0 0" axis="0 -0.707239268822758 -0.7069742687220312" range="0 3.141592653589793" ref="1.570796326794897" armature="0.003" frictionloss="0.1" damping="0.02" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="Tibia3__vis0" />
+            <geom name="Tibia3_col_foot0" type="mesh" rgba="1 1 1 1" mesh="Tibia3__col0_foot" />
+            <site name="RL" size="0.004" rgba="0 0 0 0" pos="0.2028476199727268 -0.01670838973788032 -0.01558942621034791" />
+          </body>
+        </body>
+      </body>
+      <body name="Coxa4" pos="-0.07855 -0.07855 -0.03161" quat="0 0.382683 -0.92388 0">
+        <inertial pos="0.0464406 0.000389982 -0.000111099" quat="-0.104552 0.704419 0.0703849 0.698505" mass="0.305741" diaginertia="0.000321951 0.00026474 0.000135282" />
+        <joint name="Coxa4_Joint" pos="0 0 0" axis="0 0 -1" range="-0.7853981633974483 0.7853981633974483" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0.501961 0 1" mesh="Coxa4__vis0" />
+        <body name="Femur4" pos="0.0853 0 0" quat="0.99997 -0.00545903 0.00545935 2.98037e-05">
+          <inertial pos="0.0919716 0.0130971 0.000143003" quat="0.496991 0.502447 0.497535 0.502997" mass="0.254869" diaginertia="0.000500752 0.000495041 7.02474e-05" />
+          <joint name="Femur4_Joint" pos="0 0 0" axis="0 -0.9999403957226852 -0.0109181043207991" range="0 1.570796326794897" ref="0" armature="0.003" frictionloss="0.1" damping="0.02" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="Femur4__vis0" />
+          <body name="Tibia4" pos="0.14 0 0" quat="0.716799 0.296563 -0.585731 0.23488">
+            <inertial pos="0.0819565 0.013247 -0.0148449" quat="0.26961 0.661612 0.263873 0.648036" mass="0.220002" diaginertia="0.00077004 0.000739422 9.48243e-05" />
+            <joint name="Tibia4_Joint" pos="0 0 0" axis="0 -0.7153580676986293 0.6987580661276714" range="0 3.141592653589793" ref="1.396263401595464" armature="0.003" frictionloss="0.1" damping="0.02" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="Tibia4__vis0" />
+            <geom name="Tibia4_col_foot0" type="mesh" rgba="1 1 1 1" mesh="Tibia4__col0_foot" />
+            <site name="RR" size="0.004" rgba="0 0 0 0" pos="0.2028787305065637 0.01362435364420823 -0.01280835147143589" />
+          </body>
+        </body>
+      </body>
+      <site name="base_link_imu" size="0.01" rgba="0 0 0 0" quat="1 0 0 0" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" qpos="0.0 0.0 0.25 1.0 0.0 0.0 0.0 0.0 0.0 1.5707963267948966 0.0 0.0 1.5707963267948966 0.0 0.0 1.5707963267948966 0.0 0.0 1.5707963267948966" ctrl="0.0 0.0 1.5707963267948966 0.0 0.0 1.5707963267948966 0.0 0.0 1.5707963267948966 0.0 0.0 1.5707963267948966" />
+  </keyframe>
+  <actuator>
+    <position name="Coxa1_Joint_act" joint="Coxa1_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="-0.7853981633974483 0.7853981633974483" ctrllimited="true" />
+    <position name="Femur1_Joint_act" joint="Femur1_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 1.570796326794897" ctrllimited="true" />
+    <position name="Tibia1_Joint_act" joint="Tibia1_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 3.141592653589793" ctrllimited="true" />
+    <position name="Coxa2_Joint_act" joint="Coxa2_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="-0.7853981633974483 0.7853981633974483" ctrllimited="true" />
+    <position name="Femur2_Joint_act" joint="Femur2_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 1.570796326794897" ctrllimited="true" />
+    <position name="Tibia2_Joint_act" joint="Tibia2_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 3.141592653589793" ctrllimited="true" />
+    <position name="Coxa3_Joint_act" joint="Coxa3_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="-0.7853981633974483 0.7853981633974483" ctrllimited="true" />
+    <position name="Femur3_Joint_act" joint="Femur3_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 1.570796326794897" ctrllimited="true" />
+    <position name="Tibia3_Joint_act" joint="Tibia3_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 3.141592653589793" ctrllimited="true" />
+    <position name="Coxa4_Joint_act" joint="Coxa4_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="-0.7853981633974483 0.7853981633974483" ctrllimited="true" />
+    <position name="Femur4_Joint_act" joint="Femur4_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 1.570796326794897" ctrllimited="true" />
+    <position name="Tibia4_Joint_act" joint="Tibia4_Joint" kp="20.0" kv="0.5" forcerange="-1.88 1.88" forcelimited="true" ctrlrange="0.0 3.141592653589793" ctrllimited="true" />
+  </actuator>
+  <sensor>
+    <jointpos name="Coxa1_Joint_pos" joint="Coxa1_Joint" />
+    <jointvel name="Coxa1_Joint_vel" joint="Coxa1_Joint" />
+    <jointpos name="Femur1_Joint_pos" joint="Femur1_Joint" />
+    <jointvel name="Femur1_Joint_vel" joint="Femur1_Joint" />
+    <jointpos name="Tibia1_Joint_pos" joint="Tibia1_Joint" />
+    <jointvel name="Tibia1_Joint_vel" joint="Tibia1_Joint" />
+    <jointpos name="Coxa2_Joint_pos" joint="Coxa2_Joint" />
+    <jointvel name="Coxa2_Joint_vel" joint="Coxa2_Joint" />
+    <jointpos name="Femur2_Joint_pos" joint="Femur2_Joint" />
+    <jointvel name="Femur2_Joint_vel" joint="Femur2_Joint" />
+    <jointpos name="Tibia2_Joint_pos" joint="Tibia2_Joint" />
+    <jointvel name="Tibia2_Joint_vel" joint="Tibia2_Joint" />
+    <jointpos name="Coxa3_Joint_pos" joint="Coxa3_Joint" />
+    <jointvel name="Coxa3_Joint_vel" joint="Coxa3_Joint" />
+    <jointpos name="Femur3_Joint_pos" joint="Femur3_Joint" />
+    <jointvel name="Femur3_Joint_vel" joint="Femur3_Joint" />
+    <jointpos name="Tibia3_Joint_pos" joint="Tibia3_Joint" />
+    <jointvel name="Tibia3_Joint_vel" joint="Tibia3_Joint" />
+    <jointpos name="Coxa4_Joint_pos" joint="Coxa4_Joint" />
+    <jointvel name="Coxa4_Joint_vel" joint="Coxa4_Joint" />
+    <jointpos name="Femur4_Joint_pos" joint="Femur4_Joint" />
+    <jointvel name="Femur4_Joint_vel" joint="Femur4_Joint" />
+    <jointpos name="Tibia4_Joint_pos" joint="Tibia4_Joint" />
+    <jointvel name="Tibia4_Joint_vel" joint="Tibia4_Joint" />
+    <framequat name="orientation" objtype="site" objname="base_link_imu" />
+    <gyro name="gyro" site="base_link_imu" />
+    <accelerometer name="accelerometer" site="base_link_imu" />
+    <framezaxis name="upvector" objtype="site" objname="base_link_imu" />
+    <velocimeter name="local_linvel" site="base_link_imu" />
+    <framelinvel name="global_linvel" objtype="site" objname="base_link_imu" />
+    <frameangvel name="global_angvel" objtype="site" objname="base_link_imu" />
+    <framelinvel name="FR_global_linvel" objtype="site" objname="FR" />
+    <framepos name="FR_pos" objtype="site" objname="FR" reftype="site" refname="base_link_imu" />
+    <framelinvel name="FL_global_linvel" objtype="site" objname="FL" />
+    <framepos name="FL_pos" objtype="site" objname="FL" reftype="site" refname="base_link_imu" />
+    <framelinvel name="RR_global_linvel" objtype="site" objname="RR" />
+    <framepos name="RR_pos" objtype="site" objname="RR" reftype="site" refname="base_link_imu" />
+    <framelinvel name="RL_global_linvel" objtype="site" objname="RL" />
+    <framepos name="RL_pos" objtype="site" objname="RL" reftype="site" refname="base_link_imu" />
+  </sensor>
+  <custom>
+    <tuple name="spiderwalk_foot_geoms">
+      <element objtype="geom" objname="Tibia1_col_foot0" />
+      <element objtype="geom" objname="Tibia2_col_foot0" />
+      <element objtype="geom" objname="Tibia4_col_foot0" />
+      <element objtype="geom" objname="Tibia3_col_foot0" />
+    </tuple>
+  </custom>
+</mujoco>

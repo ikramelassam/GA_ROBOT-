@@ -1,0 +1,17 @@
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Méthode} & \textbf{n} & \textbf{$v$ nom.} & \textbf{Faisable val.} & \textbf{Faisable test} & \textbf{$v$ test} & \textbf{$v$ 10\,\%} & \textbf{Choisie, test [IC 95\,\%]}\\
+ & & mm/s & \% & \% & mm/s & mm/s & \%\\
+\midrule
+GA des encadrants & 10 & 16{,}7 & 0 & 6 [6–8] & 15{,}6 & 12{,}7 & 6 [2–16]\\
+GA amélioré & 10 & 13{,}1 & 5 & 14 [8–16] & 12{,}7 & 11{,}2 & 14 [7–26]\\
+CMA-ES & 10 & 22{,}5 & 5 & 8 [8–10] & 21{,}6 & 19{,}5 & 14 [7–26]\\
+Marche 0 V3 & 1 & 22{,}2 & 0 & 0 & 20{,}0 & — & —\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Campagne G1 corrigée (marche avant, 40 générations, note robuste avec mondes v2, distance entre pattes vérifiée). Médianes sur 10 graines. « Faisable » : proportion de mondes où \emph{toutes} les contraintes sont respectées (20 mondes de validation, 50 mondes de test). Dernière colonne : la graine choisie sur la validation, annoncée sur le test, avec l'intervalle de Wilson.}
+\label{tab:G1}
+\end{center}

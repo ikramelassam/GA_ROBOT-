@@ -1,0 +1,12 @@
+{
+ "base_link__col0": {
+  "key": "561ef59964d22aa6f6951ecc16fbb64eadf5357c",
+  "note": "",
+  "files": [
+   "meshes/base_link__col0_0.stl",
+   "meshes/base_link__col0_1.stl",
+   "meshes/base_link__col0_2.stl",
+   "meshes/base_link__col0_3.stl"
+  ]
+ }
+}

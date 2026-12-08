@@ -1,0 +1,355 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="SPIDER.SLDASM">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-5.2319E-15 -2.0973E-15 -0.023152" rpy="0 0 0" />
+      <mass value="1.37" />
+      <inertia ixx="0.0026647" ixy="1.2486E-14" ixz="-5.4235E-17" iyy="0.0016878" iyz="2.6355E-16" izz="0.0037551" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="base_link_col_0_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link__col0_0.stl" />
+      </geometry>
+    </collision>
+    <collision name="base_link_col_0_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link__col0_1.stl" />
+      </geometry>
+    </collision>
+    <collision name="base_link_col_0_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link__col0_2.stl" />
+      </geometry>
+    </collision>
+    <collision name="base_link_col_0_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link__col0_3.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Coxa1">
+    <inertial>
+      <origin xyz="0.046225471294792 0.000388208627667523 0.000192416352251867" rpy="0 0 0" />
+      <mass value="0.307164402047158" />
+      <inertia ixx="0.000143193807019899" ixy="-3.08625616668643E-05" ixz="-1.10682467399833E-06" iyy="0.000257143982815549" iyz="2.60604741565335E-06" izz="0.000321989704858951" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Coxa1__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Coxa1_Joint" type="revolute">
+    <origin xyz="0.07855 -0.0785499999999999 -0.0316099999999807" rpy="0 0 -0.78539816339742" />
+    <parent link="base_link" />
+    <child link="Coxa1" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Femur1">
+    <inertial>
+      <origin xyz="0.0919715575920391 0.0130973247988069 -0.000118881795474479" rpy="0 0 0" />
+      <mass value="0.254869157300359" />
+      <inertia ixx="7.02479134227727E-05" ixy="-4.71676606258348E-07" ixz="4.28134508249491E-09" iyy="0.000500750937397284" iyz="-5.1828899864135E-08" izz="0.000495041375802656" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Femur1__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Femur1_Joint" type="revolute">
+    <origin xyz="0.0853000000000075 0 0" rpy="0.00907655289976527 -0.00907692680338509 0" />
+    <parent link="Coxa1" />
+    <child link="Femur1" />
+    <axis xyz="0 0.999958808376523 -0.00907642827343987" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Tibia1">
+    <inertial>
+      <origin xyz="0.0819565208779083 0.0130749889014631 0.0149972098820265" rpy="0 0 0" />
+      <mass value="0.22000218310529" />
+      <inertia ixx="9.51175584056869E-05" ixy="1.00692892579908E-05" ixz="-9.82651781703113E-06" iyy="0.000754574873850368" iyz="-1.51620853442144E-05" izz="0.000754593861262533" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia1__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="Tibia1_col_foot0">
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia1__col0_foot.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Tibia1_Joint" type="revolute">
+    <origin xyz="0.140000000000066 0 0" rpy="-1.24620415924313 1.55039100209802 -0.460910118016861" />
+    <parent link="Femur1" />
+    <child link="Tibia1" />
+    <axis xyz="0 0.707239044030135 0.706974493598844" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Coxa2">
+    <inertial>
+      <origin xyz="0.0462254528048107 -0.000388175307198639 0.000192415859823325" rpy="0 0 0" />
+      <mass value="0.307164254224524" />
+      <inertia ixx="0.000143193698131175" ixy="3.08624038515888E-05" ixz="-1.10679639882574E-06" iyy="0.000257143629439667" iyz="-2.60608730500444E-06" izz="0.000321989338661329" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Coxa2__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0.501960784313725 0 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Coxa2_Joint" type="revolute">
+    <origin xyz="0.07855 0.07855 -0.0316099999999998" rpy="0 0 0.785398163397445" />
+    <parent link="base_link" />
+    <child link="Coxa2" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Femur2">
+    <inertial>
+      <origin xyz="0.0919715584843054 -0.0130970840146508 -0.000143003277015552" rpy="0 0 0" />
+      <mass value="0.254869157386227" />
+      <inertia ixx="7.02479140584485E-05" ixy="4.71666836401557E-07" ixz="5.14996680307734E-09" iyy="0.000500750728940642" iyz="6.23438517411239E-08" izz="0.000495041588575593" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Femur2__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Femur2_Joint" type="revolute">
+    <origin xyz="0.0852999999999998 0 0" rpy="-0.0109182748279279 -0.01091892566293 0" />
+    <parent link="Coxa2" />
+    <child link="Femur2" />
+    <axis xyz="0 -0.999940396229502 -0.0109180579036169" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Tibia2">
+    <inertial>
+      <origin xyz="0.081956518576935 -0.0132470269171197 0.0148448589918015" rpy="0 0 0" />
+      <mass value="0.220002182141254" />
+      <inertia ixx="9.51175573971557E-05" ixy="-9.95514303744287E-06" ixz="-9.94215095698545E-06" iyy="0.000754224469242392" iyz="1.51578166252898E-05" izz="0.000754944283648582" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia2__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision name="Tibia2_col_foot0">
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia2__col0_foot.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Tibia2_Joint" type="revolute">
+    <origin xyz="0.14 0 0" rpy="0.827262975185674 1.36557828189249 0.0524804787465688" />
+    <parent link="Femur2" />
+    <child link="Tibia2" />
+    <axis xyz="0 -0.715358148546224 0.698757983359417" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Coxa3">
+    <inertial>
+      <origin xyz="0.0461350234690206 -0.000387449027533342 -0.000148532349898645" rpy="0 0 0" />
+      <mass value="0.307766598554585" />
+      <inertia ixx="0.000143205852735202" ixy="3.08625616645872E-05" ixz="1.10682468871108E-06" iyy="0.000257156028550299" iyz="2.60604739611787E-06" izz="0.000322009230855297" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Coxa3__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0.501960784313725 0 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Coxa3_Joint" type="revolute">
+    <origin xyz="-0.07855 0.07855 -0.0316099999999714" rpy="3.14159265358979 0 2.35619449019237" />
+    <parent link="base_link" />
+    <child link="Coxa3" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Femur3">
+    <inertial>
+      <origin xyz="0.0919715575407364 -0.0130973864889278 0.000111879280779936" rpy="0 0 0" />
+      <mass value="0.254869157079147" />
+      <inertia ixx="7.02479133607344E-05" ixy="4.7167893990452E-07" ixz="-4.02916569217574E-09" iyy="0.000500750990980933" iyz="-4.87762496668551E-08" izz="0.000495041321748232" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Femur3__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Femur3_Joint" type="revolute">
+    <origin xyz="0.0852999999999533 0 0" rpy="0.00854190185496948 0.0085422134980605 0" />
+    <parent link="Coxa3" />
+    <child link="Femur3" />
+    <axis xyz="0 -0.999963518178173 0.008541797980003" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Tibia3">
+    <inertial>
+      <origin xyz="0.0819565208779485 -0.0130749889015103 -0.0149972098819589" rpy="0 0 0" />
+      <mass value="0.22000218310529" />
+      <inertia ixx="9.51175583977411E-05" ixy="-1.00692892593948E-05" ixz="9.82651781843641E-06" iyy="0.000754574873849104" iyz="-1.5162085348181E-05" izz="0.000754593861261264" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia3__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="Tibia3_col_foot0">
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia3__col0_foot.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Tibia3_Joint" type="revolute">
+    <origin xyz="0.14000000000015 0 0" rpy="-1.21150403604993 -1.5501374643599 0.426212596681417" />
+    <parent link="Femur3" />
+    <child link="Tibia3" />
+    <axis xyz="0 -0.707239044030136 -0.706974493598842" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Coxa4">
+    <inertial>
+      <origin xyz="0.0464406454464977 0.000389982373608939 -0.000111099283537364" rpy="0 0 0" />
+      <mass value="0.305740943112521" />
+      <inertia ixx="0.000143104335867341" ixy="-3.08624038486123E-05" ixz="1.10679639849691E-06" iyy="0.000257055721894285" iyz="-2.60608730482814E-06" izz="0.000321813114985747" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Coxa4__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0.501960784313725 0 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Coxa4_Joint" type="revolute">
+    <origin xyz="-0.07855 -0.0785499999999999 -0.0316099999999996" rpy="3.14159265358979 0 -2.35619449019235" />
+    <parent link="base_link" />
+    <child link="Coxa4" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Femur4">
+    <inertial>
+      <origin xyz="0.091971558480614 0.0130970840147578 0.000143003277116915" rpy="0 0 0" />
+      <mass value="0.254869157370377" />
+      <inertia ixx="7.02479140541769E-05" ixy="-4.71666844284576E-07" ixz="-5.14996769720283E-09" iyy="0.000500750728925827" iyz="6.23438522170887E-08" izz="0.000495041588556624" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Femur4__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="Femur4_Joint" type="revolute">
+    <origin xyz="0.0852999999999999 0 0" rpy="-0.0109182748279279 0.01091892566293 0" />
+    <parent link="Coxa4" />
+    <child link="Femur4" />
+    <axis xyz="0 0.999940396229502 0.0109180579036169" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+  <link name="Tibia4">
+    <inertial>
+      <origin xyz="0.0819565185769491 0.0132470269171206 -0.0148448589918" rpy="0 0 0" />
+      <mass value="0.220002182141255" />
+      <inertia ixx="9.5117557396356E-05" ixy="9.95514303172136E-06" ixz="9.94215095112823E-06" iyy="0.000754224469242463" iyz="1.51578166256799E-05" izz="0.000754944283648677" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia4__vis0.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="Tibia4_col_foot0">
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/Tibia4__col0_foot.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Tibia4_Joint" type="revolute">
+    <origin xyz="0.14 0 0" rpy="0.827262975185675 -1.36557828189249 -0.0524804787465675" />
+    <parent link="Femur4" />
+    <child link="Tibia4" />
+    <axis xyz="0 0.715358148546221 -0.698757983359419" />
+    <limit lower="0" upper="3" effort="0" velocity="0" />
+    <safety_controller soft_upper_limit="3" soft_lower_limit="0" k_velocity="0" />
+  </joint>
+</robot>
