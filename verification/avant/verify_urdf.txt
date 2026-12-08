@@ -1,0 +1,17 @@
+[OK   ] Masse totale plausible (2,5 a 5 kg)              4.497 kg
+[OK   ] Envergure plausible (unites en metres)           [0.558 0.5  ] m
+[ECHEC] Patte 1 : longueurs lues dans le modele          L1=0.0 L2=0.0 L3=0.0 mm, lacet=45.0 deg
+[ECHEC] Patte 2 : longueurs lues dans le modele          L1=0.0 L2=0.0 L3=0.0 mm, lacet=-45.0 deg
+[ECHEC] Patte 3 : longueurs lues dans le modele          L1=0.0 L2=0.0 L3=0.0 mm, lacet=-135.0 deg
+[ECHEC] Patte 4 : longueurs lues dans le modele          L1=0.0 L2=0.0 L3=0.0 mm, lacet=135.0 deg
+[ECHEC] IK du code = cinematique MuJoCo (pieds)          erreur max 3.24e+01 mm
+[ECHEC] Patte 1 : +q2 leve le pied                       dz = -6.4 mm
+[ECHEC] Patte 2 : +q2 leve le pied                       dz = -6.2 mm
+[ECHEC] Patte 3 : +q2 leve le pied                       dz = -6.4 mm
+[ECHEC] Patte 4 : +q2 leve le pied                       dz = -6.2 mm
+[OK   ] Repos tenu 10 s sans chute                       chute=False
+[OK   ] Derive au repos < 5 mm                           0.01 mm
+[ECHEC] Hauteur du corps au repos coherente              289.2 mm (commande 94.2 mm)
+[OK   ] Couple de maintien < 70 % du max                 34 %
+
+BILAN : URDF A CORRIGER

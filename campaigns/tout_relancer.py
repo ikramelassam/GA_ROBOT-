@@ -2,7 +2,7 @@
 
     python -m campaigns.tout_relancer rapide    2 graines x 6 generations, dans un dossier a part (essai_rapide/).
                                                 Verifie que tout tourne ; les chiffres different de ceux du tome (moins de calcul).
-                                                ~40 min mesurees sur le vrai robot (Pool(2)), bien plus que les ~3 min du robot provisoire.
+                                                ~25 min mesurees sur le vrai robot (Pool(2)), bien plus que les ~3 min du robot provisoire.
     python -m campaigns.tout_relancer complet   protocole du tome : 10 graines x 40 generations x 3 methodes, puis validation
                                                 (20 mondes) et test (50 mondes), statistiques, marche 0.
                                                 Plusieurs heures sur 2 coeurs (plus vite avec plus de coeurs : modifier Pool(2) dans

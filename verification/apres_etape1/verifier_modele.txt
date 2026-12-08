@@ -1,0 +1,14 @@
+Modele : spider/SPIDER.xml   corps=14  articulations=13  actionneurs=12
+Masse totale 4.497 kg ; corps 1.370 kg
+(1) ecart FK maison / MuJoCo : 2.31e-16 m   (doit etre < 1e-6)
+    patte code 1 = patte reelle 2 : hanche [ 0.079  0.079 -0.032]  lacet +45 deg  butees coxa/femur/tibia = [-45   0   0] .. [ 45  90 180] deg
+    patte code 2 = patte reelle 1 : hanche [ 0.079 -0.079 -0.032]  lacet -45 deg  butees coxa/femur/tibia = [-45   0   0] .. [ 45  90 180] deg
+    patte code 3 = patte reelle 4 : hanche [-0.079 -0.079 -0.032]  lacet -135 deg  butees coxa/femur/tibia = [-45   0   0] .. [ 45  90 180] deg
+    patte code 4 = patte reelle 3 : hanche [-0.079  0.079 -0.032]  lacet +135 deg  butees coxa/femur/tibia = [-45   0   0] .. [ 45  90 180] deg
+(4) posture de repos REST_Q=(0.0, 0.5, 1.4) : pieds atteignables=True ; hauteur du corps = 0.302 m
+    patte 1 : couple statique si 3 pattes portent = [0.   0.97 0.85] N.m (limite 1.88)
+    patte 2 : couple statique si 3 pattes portent = [0.   0.92 0.9 ] N.m (limite 1.88)
+    patte 3 : couple statique si 3 pattes portent = [0.   0.97 0.85] N.m (limite 1.88)
+    patte 4 : couple statique si 3 pattes portent = [0.   0.92 0.9 ] N.m (limite 1.88)
+(5) apres 2 s debout : z corps = 0.289 m (attendu 0.302), roulis 0.0 deg, tangage 0.0 deg, couple max = 0.59 N.m
+OK

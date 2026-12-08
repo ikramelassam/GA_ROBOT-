@@ -46,7 +46,7 @@ avec `python -m dossier.script` (sous macOS/Linux : `python3 -m ...`).
 | Commande | Effet |
 |---|---|
 | `python -m robot.verifier_modele` | Vérifie le modèle avant toute campagne (FK, butées, posture de repos, tenue debout) |
-| `python -m campaigns.tout_relancer rapide` | 2 graines × 6 générations dans `essai_rapide/` : vérifie que tout tourne (~45 min mesurées sur le vrai robot, 2 cœurs) |
+| `python -m campaigns.tout_relancer rapide` | 2 graines × 6 générations dans `essai_rapide/` : vérifie que tout tourne (~25 min mesurées sur le vrai robot, 2 cœurs) |
 | `python -m campaigns.tout_relancer complet` | Protocole du tome : 10 graines × 40 générations × 3 méthodes, validation (20 mondes), test (50 mondes), statistiques, marche 0. Plusieurs heures. `results/` est d'abord copié dans `results_originaux/` |
 | `python -m campaigns.run_v3g G1 0,1,2,3,4,5,6,7,8,9 40` | Seulement l'optimisation G1 |
 | `python -m campaigns.validate_g1 g1` | Seulement la validation et le test |
