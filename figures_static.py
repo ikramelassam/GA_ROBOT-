@@ -5,7 +5,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, FancyArrowPatch
-import robot_config as rc
+from legacy import robot_provisoire as rc      # figures des anciens rapports : modele PROVISOIRE
+import robot_config as rc_reel
 import gait
 from sim import leg_ik
 
@@ -45,7 +46,9 @@ def fig_leg():
     c2 = np.array([0.0, 0.0])
     knee = c2 + rc.L2 * np.array([np.cos(a), np.sin(a)])
     foot = knee + rc.L3 * np.array([np.cos(b), np.sin(b)])
-    ground = foot[1] - rc.FOOT_RADIUS
+    # ATTENTION (comportement historique conserve) : ce trace utilisait deja le pied du VRAI robot (10,2 mm),
+    # car l'ancien robot_config ecrasait FOOT_RADIUS ; le pied provisoire serait rc.FOOT_RADIUS (12 mm).
+    ground = foot[1] - rc_reel.FOOT_RADIUS
     ax.axhline(ground * 1000, color=INK2, lw=1)
     ax.add_patch(Rectangle((-120, -25), 120 - rc.L1 * 1000 + 40, 50, fc="#eeeeec", ec=INK2, lw=1))
     ax.text(-75, 0, "châssis", ha="center", va="center", color=INK2)

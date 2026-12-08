@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import mujoco
 import sim
-import robot_config as rc
+from legacy import robot_provisoire as rc      # hauteur de repos du modele PROVISOIRE
 
 
 def check(name, ok, detail):

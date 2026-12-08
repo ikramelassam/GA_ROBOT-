@@ -10,10 +10,9 @@ cinematique inverse par Levenberg-Marquardt. fk_check() verifie la chaine contre
 import numpy as np
 import mujoco
 
-# Numerotation du code (convention A) -> numero de patte du VRAI modele
+# Numerotation du code (convention A) -> numero de patte du VRAI modele : definie une seule fois dans robot_config
 #   code : 1 AvG, 2 AvD, 3 ArD, 4 ArG      reel : 1 AvD (FR), 2 AvG (FL), 3 ArG (RL), 4 ArD (RR)
-CODE_TO_REAL = {1: 2, 2: 1, 3: 4, 4: 3}
-SITE_OF_REAL = {1: "FR", 2: "FL", 3: "RL", 4: "RR"}
+from robot_config import CODE_TO_REAL, SITE_OF_REAL
 
 
 def _quat_to_mat(q):
