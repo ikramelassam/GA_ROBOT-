@@ -142,13 +142,19 @@ class Mesure:
 
     def __init__(self, d):
         self.p0 = d.qpos[0:3].copy()
-        self.yaw0 = sim.quat_to_rpy(d.qpos[3:7])[2]
+        self.yaw_prec = sim.quat_to_rpy(d.qpos[3:7])[2]
+        self.dyaw = 0.0                     # lacet CUMULE (rad) : peut depasser un demi-tour (rotation longue)
+
+    def suivre(self, d):
+        """A appeler a chaque pas : ajoute la petite rotation depuis le dernier appel (jamais ramenee a +-180 deg)."""
+        yaw = sim.quat_to_rpy(d.qpos[3:7])[2]
+        self.dyaw += np.arctan2(np.sin(yaw - self.yaw_prec), np.cos(yaw - self.yaw_prec))
+        self.yaw_prec = yaw
 
     def valeurs(self, d, duree):
+        self.suivre(d)
         dp = d.qpos[0:3] - self.p0
-        yaw = sim.quat_to_rpy(d.qpos[3:7])[2]
-        dyaw = np.arctan2(np.sin(yaw - self.yaw0), np.cos(yaw - self.yaw0))
-        return dp, dyaw, max(duree, 1e-9)
+        return dp, self.dyaw, max(duree, 1e-9)
 
     def texte(self, d, duree, mode):
         dp, dyaw, duree = self.valeurs(d, duree)
@@ -484,6 +490,7 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
                     q = L.table[etat["i"] % len(L.table)]
                     etat["i"] += 1
                 L.pas(q)
+                mes.suivre(d)
                 q_cmd = q
                 etat["t"] += dt_c
                 marq.noter()
@@ -565,6 +572,7 @@ def video(x_impose=None, fichier=None, fps=20, mode="avant", a=None, filmer=True
         frames, every = [], max(1, int(round(1.0 / (fps * L.dt_c))))
     for i in range(n_pas):
         L.pas(L.table[i % len(L.table)])
+        mes.suivre(d)
         marq.noter()
         if journal:
             journal.noter((i + 1) * L.dt_c, mode)
