@@ -1,0 +1,2 @@
+recette introuvable : GA_ameliore_rotation graine 0. Methodes disponibles : CMA_ES, GA_ameliore, GA_encadrants, Marche0_V3
+aucun resultat de rotation : lancer python -m campaigns.run_v3g GR 0,1,2 40

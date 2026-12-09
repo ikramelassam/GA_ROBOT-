@@ -1,0 +1,2 @@
+GA_ameliore_rotation
+  s 0 nom v 3.1 feas True | val feas 0.10 med 3.1 | test feas 0.08 med 3.0 p10 2.9 | viol {'saturation': 46, 'glissement': 9, 'lever': 5}

@@ -1,0 +1,16 @@
+Recette GA_ameliore_rotation graine 0 (mode rotation) :   3.354   0.872   0.638  41.493  31.931  -2.362   2.205  10.000   1.085
+Validation (campagne) : faisable 10 % des 20 mondes de validation, 8 % des 50 mondes de test ; mediane test 3.03 deg/s, 10 % les plus mauvais 2.88 deg/s, chutes 0
+Regles depassees dans les mondes de test (nombre de mondes) : saturation 46, glissement 9, lever 5
+
+--- Note officielle (campagne GR, rotation ; monde nominal) ---
+note = 2.976 (objectif 2.976, unite deg/s) | faisable : OUI
+vitesse x +0.2 mm/s | vitesse y +0.6 mm/s | lacet +3.10 deg/s | inatteignables 0
+lever min 21.8 mm (>= 12) | glissement 0.24 (<= 0.5) | couple max 84 % (<= 90 %) | vitesse art. 2.01 rad/s (<= 5.6)
+marge ZMP 10.0 mm (>= 2) | acceleration 1.30 m/s2 (<= 1.5) | distance entre pattes 50.0 mm (>= 5)
+regles depassees : aucune
+
+Mode : rotation
+Recette {'T': np.float64(3.3537), 'beta': np.float64(0.8725), 'u_lag': np.float64(0.6378), 'A': np.float64(0.0415), 'h': np.float64(0.0319), 'dH': np.float64(-0.0024), 'dR': np.float64(0.0022), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0849)}
+Duree d'un parcours : 13.4 s (3.35 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2684 (pieds x pas de commande)
+vitesse x = +0.3 mm/s | lacet = +3.10 deg/s | derive du centre = 8.5 mm en 13.4 s

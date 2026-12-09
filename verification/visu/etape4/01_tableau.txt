@@ -1,0 +1,29 @@
+gene : T(s)  beta  u_lag  A(mm)  h(mm)  dH(mm)  dR(mm)  mstar(mm)  kappa
+
+##### Campagne G1 (marche avant) #####
+v = vitesse mediane sur le test (mm/s) ; faisable = part des 50 mondes de test ou la recette respecte toutes les contraintes
+
+=== GA_encadrants ===
+ graine 0: v= 15.6  faisable=0.06  recette=  3.282   0.877   0.649  49.606  31.089   4.442  -4.976  10.000   0.925
+ graine 1: v= 20.9  faisable=0.06  recette=  3.674   0.835   0.393  69.939  33.038  -9.543  -2.530  10.406   0.704
+ graine 2: v= 13.3  faisable=0.08  recette=  3.920   0.863   0.456  50.813  33.251   1.688   7.276  12.604   0.773
+ graine 3: v= 11.3  faisable=0.12  recette=  4.341   0.856   0.593  47.801  34.308   5.845  -8.129  12.694   0.568
+ graine 4: v= 18.4  faisable=0.02  recette=  3.883   0.848   0.453  66.762  28.405  -1.420  -1.055  10.393   1.046
+
+=== GA_ameliore ===
+ graine 0: v= 12.5  faisable=0.16  recette=  3.633   0.888   0.438  44.095  35.642  12.784   7.128  10.283   0.508
+ graine 1: v= 20.1  faisable=0.08  recette=  4.319   0.850   0.518  79.672  37.713   2.925   1.499  10.061   0.480
+ graine 2: v= 12.7  faisable=0.14  recette=  5.618   0.893   0.461  68.384  39.316   2.747   3.949  10.070   0.281
+ graine 3: v= 12.7  faisable=0.08  recette=  5.440   0.890   0.522  66.370  35.562   2.170  -3.451  17.298   0.916
+ graine 4: v= 15.3  faisable=0.24  recette=  3.629   0.906   0.541  52.118  37.245   6.529  -5.963  10.852   0.363
+
+=== CMA_ES ===
+ graine 0: v= 23.6  faisable=0.04  recette=  5.546   0.914   0.402 120.000  40.000  15.000  13.000  10.000   0.000
+ graine 1: v= 21.6  faisable=0.10  recette=  6.000   0.920   0.786 120.000  40.000  15.000  13.000  10.000   0.000
+ graine 2: v= 14.7  faisable=0.14  recette=  6.000   0.920   0.521  84.177  40.000  15.000  10.810  10.000   0.000
+ graine 3: v= 21.5  faisable=0.08  recette=  6.000   0.920   0.719 120.000  40.000  15.000  13.000  10.000   0.044
+ graine 4: v= 21.6  faisable=0.08  recette=  6.000   0.920   0.416 120.000  40.000  15.000   7.617  13.113   0.000
+
+##### Campagne GR (rotation sur place) #####
+aucun resultat de rotation : lancer python -m campaigns.run_v3g GR 0,1,2 40
+(puis python -m campaigns.validate_g1 gr pour les valider sur les mondes de validation et de test)

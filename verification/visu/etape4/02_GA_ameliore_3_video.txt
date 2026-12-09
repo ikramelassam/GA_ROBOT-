@@ -1,0 +1,17 @@
+Recette GA_ameliore graine 3 (mode avant) :   5.440   0.890   0.522  66.370  35.562   2.170  -3.451  17.298   0.916
+Validation (campagne) : faisable 0 % des 20 mondes de validation, 8 % des 50 mondes de test ; mediane test 12.65 mm/s, 10 % les plus mauvais 11.20 mm/s, chutes 0
+Regles depassees dans les mondes de test (nombre de mondes) : saturation 44, glissement 25, lever 4
+
+--- Note officielle (campagne G1 ; monde nominal) ---
+note = 1.299 (objectif 1.299, unite cm/s) | faisable : OUI
+vitesse x +13.0 mm/s | vitesse y +0.1 mm/s | lacet +0.01 deg/s | inatteignables 0
+lever min 24.0 mm (>= 12) | glissement 0.16 (<= 0.5) | couple max 80 % (<= 90 %) | vitesse art. 1.84 rad/s (<= 5.6)
+marge ZMP 17.4 mm (>= 2) | acceleration 0.30 m/s2 (<= 1.5) | distance entre pattes 50.0 mm (>= 5)
+regles depassees : aucune
+
+Mode : avant
+Recette {'T': np.float64(5.4402), 'beta': np.float64(0.89), 'u_lag': np.float64(0.5222), 'A': np.float64(0.0664), 'h': np.float64(0.0356), 'dH': np.float64(0.0022), 'dR': np.float64(-0.0035), 'mstar': np.float64(0.0173), 'kappa': np.float64(0.9157)}
+Duree d'un parcours : 16.3 s (5.44 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 3264 (pieds x pas de commande)
+vitesse x = +13.1 mm/s | lacet = +0.01 deg/s | derive laterale = 1.4 mm en 16.3 s
+Ecrit : C:\Users\ikram\Desktop\Tome3_reel_complet\Tome3_real\films\marche_GA_ameliore_s3.gif (408 images)

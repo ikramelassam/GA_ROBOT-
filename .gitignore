@@ -5,3 +5,4 @@ essai_rapide/
 results_originaux/
 # films GIF (lourds, refaits par : python -m analysis.voir_v3 --video)
 *.gif
+results/trace_*.csv
