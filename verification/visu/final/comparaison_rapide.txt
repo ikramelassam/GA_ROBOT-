@@ -1,0 +1,11 @@
+IDENTIQUE G1_CMA_ES_s0.pkl
+IDENTIQUE G1_CMA_ES_s1.pkl
+IDENTIQUE G1_GA_ameliore_s0.pkl
+IDENTIQUE G1_GA_ameliore_s1.pkl
+IDENTIQUE G1_GA_encadrants_s0.pkl
+IDENTIQUE G1_GA_encadrants_s1.pkl
+IDENTIQUE g1_valid.json
+IDENTIQUE stats_G1.json
+IDENTIQUE doc_v3/tab_G1.tex
+lignes de chiffres affichees : 26 / 26 -> IDENTIQUES
+BILAN : TOUT IDENTIQUE
