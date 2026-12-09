@@ -1,0 +1,8 @@
+
+--- Note officielle (campagne GR, rotation ; monde nominal) ---
+note = -2.576 (objectif -2.576, unite deg/s) | faisable : OUI
+vitesse x -0.2 mm/s | vitesse y +0.3 mm/s | lacet -2.51 deg/s | inatteignables 0
+lever min 13.9 mm (>= 12) | glissement 0.17 (<= 0.5) | couple max 81 % (<= 90 %) | vitesse art. 1.69 rad/s (<= 5.6)
+marge ZMP 10.0 mm (>= 2) | acceleration 0.43 m/s2 (<= 1.5) | distance entre pattes 50.0 mm (>= 5)
+regles depassees : aucune
+

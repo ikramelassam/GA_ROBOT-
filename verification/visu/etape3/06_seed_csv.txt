@@ -1,0 +1,7 @@
+Mode : avant
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+Monde : frottement 0.55, masse x0.96, charge 0 g, kp x1.05, retard 40 ms, centre de masse decale (+2.4, +3.1) mm, pente 0.0 deg (descend vers 105 deg), zone morte 0.45 deg, calage des palonniers (ecart type 2.4 deg)
+vitesse x = +23.1 mm/s | lacet = -0.43 deg/s | derive laterale = 43.8 mm en 6.0 s
+Trace CSV : C:\Users\ikram\Desktop\Tome3_reel_complet\Tome3_real\results\trace_avant.csv (300 lignes)

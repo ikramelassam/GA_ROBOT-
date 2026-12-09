@@ -1,0 +1,14 @@
+
+--- Note officielle (campagne G1 ; frottement 0.60, masse x1.00, charge 100 g, kp x1.00, retard 0 ms, centre de masse decale (+5.0, -5.0) mm, pente 3.0 deg (descend vers 180 deg), poussee 3.0 N vers 90 deg a t = 3.0 s pendant 0.2 s, zone morte 1.00 deg) ---
+note = -1003.361 (objectif 1.431, unite cm/s) | faisable : NON
+vitesse x +14.6 mm/s | vitesse y +0.6 mm/s | lacet -0.00 deg/s | inatteignables 0
+lever min 13.3 mm (>= 12) | glissement 0.94 (<= 0.5) | couple max 86 % (<= 90 %) | vitesse art. 2.07 rad/s (<= 5.6)
+marge ZMP 10.1 mm (>= 2) | acceleration 5.21 m/s2 (<= 1.5) | distance entre pattes 50.0 mm (>= 5)
+regles depassees (violation normalisee) : acceleration 2.475, glissement 0.886
+
+Mode : avant
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+Monde : frottement 0.60, masse x1.00, charge 100 g, kp x1.00, retard 0 ms, centre de masse decale (+5.0, -5.0) mm, pente 3.0 deg (descend vers 180 deg), poussee 3.0 N vers 90 deg a t = 3.0 s pendant 0.2 s, zone morte 1.00 deg
+vitesse x = +14.6 mm/s | lacet = -0.00 deg/s | derive laterale = 7.0 mm en 12.0 s

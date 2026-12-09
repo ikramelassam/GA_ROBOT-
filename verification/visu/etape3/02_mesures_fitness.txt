@@ -1,0 +1,13 @@
+
+--- Note officielle (campagne G1 ; monde nominal) ---
+note = -1002.475 (objectif 2.200, unite cm/s) | faisable : NON
+vitesse x +22.2 mm/s | vitesse y -0.2 mm/s | lacet -0.05 deg/s | inatteignables 0
+lever min 14.0 mm (>= 12) | glissement 0.34 (<= 0.5) | couple max 89 % (<= 90 %) | vitesse art. 2.07 rad/s (<= 5.6)
+marge ZMP 10.1 mm (>= 2) | acceleration 5.21 m/s2 (<= 1.5) | distance entre pattes 50.0 mm (>= 5)
+regles depassees (violation normalisee) : acceleration 2.475
+
+Mode : avant
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+vitesse x = +22.5 mm/s | lacet = -0.04 deg/s | derive laterale = 5.7 mm en 12.0 s

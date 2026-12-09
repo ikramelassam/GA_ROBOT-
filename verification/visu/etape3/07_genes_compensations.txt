@@ -1,0 +1,5 @@
+Mode : avant
+Recette {'T': np.float64(2.5), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.06), 'h': np.float64(0.03), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(0.0)}
+Duree d'un parcours : 12.5 s (2.50 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2500 (pieds x pas de commande)
+vitesse x = +28.4 mm/s | lacet = +0.03 deg/s | derive laterale = 1.4 mm en 12.5 s

@@ -1,0 +1,6 @@
+Mode : avant
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+vitesse x = +22.6 mm/s | lacet = -0.00 deg/s | derive laterale = 11.1 mm en 4.0 s
+Ecrit : C:\Users\ikram\Desktop\Tome3_reel_complet\Tome3_real\films\marche_v3_perimetre.gif (100 images)
