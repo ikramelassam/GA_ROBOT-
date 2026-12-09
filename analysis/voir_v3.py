@@ -457,6 +457,10 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
                 if journal:
                     journal.noter(etat["t"], etat["mode"])
             with v.lock():
+                # la fenetre a pu etre fermee (croix) depuis le test de la boucle : set_texts ecrirait alors dans un
+                # viewer detruit (plantage natif, code 139). On reverifie sous le verrou avant d'y toucher.
+                if not v.is_running():
+                    break
                 v.opt.geomgroup[:] = groupes
                 regler_camera(v.cam, d, a.camera)
                 if marq.actif():
@@ -471,6 +475,8 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
                                  (None, mujoco.mjtGridPos.mjGRID_BOTTOMLEFT,
                                   "1 avant  2 arriere  3 rot. gauche  4 rot. droite  0 arret",
                                   "+/- vitesse  espace pause  R reinit.  C contacts  F forces  T transparent")])
+            if not v.is_running():
+                break
             v.sync()
             n_img += 1
             if etat["pause"]:
