@@ -28,6 +28,8 @@ UNITS = ["s", "", "", "mm", "mm", "mm", "mm", "mm", ""]
 LOW = np.array([1.0, 0.76, 0.0, 0.010, 0.010, -0.015, -0.025, 0.000, 0.0])
 HIGH = np.array([6.0, 0.92, 1.0, 0.080, 0.040, 0.015, 0.013, 0.025, 1.5])
 BASE = np.array([2.0, 0.82, 0.5, 0.040, 0.025, 0.0, 0.0, 0.010, 1.0])   # marche 0 V3 (ecrite a la main)
+BASE_LENTE = BASE.copy()             # marche 0 LENTE (T = 4 s, beta = 0,88) : point de depart faisable en rotation
+BASE_LENTE[0], BASE_LENTE[1] = 4.0, 0.88   # (campagne GR, ablations de v3_marche0, voir_v3 --mode rotation)
 A_LIFT = 0.20     # fraction du vol en decollage/atterrissage vertical
 LOAD_RAMP = 0.5   # fraction de l'intervalle a 4 appuis utilisee pour decharger/recharger une patte
 G = 9.81

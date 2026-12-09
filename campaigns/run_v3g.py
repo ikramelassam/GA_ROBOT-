@@ -98,8 +98,7 @@ def run_block(block, seeds, gens):
                 "CMA_ES": lambda: ga.cmaes(f_g, enc, z0, gens=gens, seed=seed, pool=pool, env_sampler=envs_k2),
             }
         elif block == "GR":
-            xr = x0.copy()
-            xr[0], xr[1] = 4.0, 0.88          # marche 0 lente : point de depart faisable en rotation
+            xr = gait_v3.BASE_LENTE.copy()    # marche 0 lente (T = 4 s, beta = 0,88) : point de depart faisable en rotation
             z0 = enc.encode(xr)
             runs = {"GA_ameliore_rotation": lambda: ga.ga_ameliore(f_r, enc, z0, gens=gens, seed=seed, pool=pool,
                                                                    env_sampler=envs_k2)}

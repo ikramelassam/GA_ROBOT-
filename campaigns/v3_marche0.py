@@ -23,7 +23,7 @@ run("sans déplacement du corps", x0, use_shift=False)
 run("sans compensation de souplesse", x0, use_comp=False)
 run("sans les deux", x0, use_shift=False, use_comp=False)
 run("sans décollage vertical", x0, a_lift=0.0)
-x1 = x0.copy(); x1[0], x1[1] = 4.0, 0.88
+x1 = gait_v3.BASE_LENTE.copy()     # T = 4 s, beta = 0,88
 run("marche 0 lente (T = 4 s, β = 0,88)", x1)
 for kap in (0.0, 0.5, 0.8, 1.0, 1.2):
     x2 = x1.copy(); x2[8] = kap

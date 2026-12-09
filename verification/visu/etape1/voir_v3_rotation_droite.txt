@@ -1,0 +1,6 @@
+Mode : rotation_droite
+Recette {'T': np.float64(4.0), 'beta': np.float64(0.88), 'u_lag': np.float64(0.5), 'A': np.float64(-0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (4.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+vitesse x = -0.2 mm/s | lacet = -2.51 deg/s | derive du centre = 3.8 mm en 12.0 s
+Ecrit : C:\Users\ikram\Desktop\Tome3_reel_complet\Tome3_real\films\marche_v3_rotation_droite.gif (300 images)
