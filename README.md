@@ -59,23 +59,49 @@ mais ils le sont sur la même machine (graines fixées).
 
 ## Voir la marche
 
+Toutes les options : `python -m analysis.voir_v3 --help`.
+
 | Commande | Effet |
 |---|---|
-| `python -m analysis.voir_v3` | Fenêtre 3D, marche 0 (souris : tourner/zoomer ; fermer = arrêter) |
-| `python -m analysis.voir_v3 --lent` | Idem, 2× plus lent |
-| `python -m analysis.voir_v3 --video` | Écrit `films/marche_v3.gif` |
+| `python -m analysis.voir_v3` | Fenêtre 3D, marche 0 avant (souris : tourner/zoomer ; fermer = arrêter) |
+| `python -m analysis.voir_v3 --mode rotation` | Rotation sur place à gauche (marche 0 lente : T = 4 s, β = 0,88) ; aussi `arriere`, `rotation_droite` |
+| `python -m analysis.voir_v3 --lent` | Idem, 2× plus lent (ou `--vitesse 0.25` à `2`) |
+| `python -m analysis.voir_v3 --video` | Écrit `films/marche_v3.gif` (`films/marche_v3_<mode>.gif` hors mode avant ; `--fps`, `--resolution 800x600`) |
 | `python -m analysis.voir_v3 --ordre perimetre` | Ordre AvG → ArG → ArD → AvD (au lieu de McGhee-Frank) |
 | `python -m analysis.voir_v3 --recette T beta u_L A h dH dR m* kappa` | Une recette donnée (A, h, dH, dR, m* en mètres) |
+| `python -m analysis.voir_v3 --A 0.06 --h 0.03` | Marche 0 avec un seul gène changé (`--T`, `--beta`, `--A`, `--h` ; m et s) |
+| `python -m analysis.voir_v3 --sans-souplesse --sans-balancement` | Sans compensation de la souplesse (κ = 0) / sans déplacement du corps |
+| `python -m analysis.voir_v3 --pente 3 --poussee 3 --charge` | Dans un monde perturbé : `--pente DEG`, `--direction-pente DEG`, `--poussee N`, `--decalage-cdm MM MM`, `--zone-morte DEG`, `--charge`, `--frottement MU`, ou `--seed N` (monde tiré comme dans les campagnes) |
+| `python -m analysis.voir_v3 --pas 4 --kp 15 --duree 20` | Pas de temps (ms), raideur des servos simulés, durée du film ou des mesures (s) |
+| `python -m analysis.voir_v3 --contacts --forces --transparent --centre-masse --traces-pieds --camera dessus` | Affichage (`--camera suivre`, `fixe` ou `dessus`) |
+| `python -m analysis.voir_v3 --mesures --fitness` | Sans fenêtre : mesures (vitesse x, lacet, dérive, points inatteignables) et note officielle avec les règles dépassées |
+| `python -m analysis.voir_v3 --video --csv` | Écrit aussi `results/trace_<mode>.csv` (position, angles du corps, angles articulaires, couples, toutes les 20 ms) |
 
+**Touches dans la fenêtre** (cliquer d'abord dans la fenêtre) :
+
+| Touche | Effet |
+|---|---|
+| `1` / `2` | Marche avant / arrière |
+| `3` / `4` | Rotation sur place à gauche / à droite |
+| `0` | Arrêt : retour à la posture de repos `REST_Q` |
+| `+` / `-` | Vitesse de la simulation ×1,25 / ÷1,25 (sur un clavier AZERTY : `+` / `-` du pavé numérique) |
+| `espace` | Pause |
+| `R` | Réinitialiser le robot |
+| `C`, `F`, `T`, `Tab`, `Maj+Tab` | Raccourcis natifs de MuJoCo : points de contact, forces de contact, transparent, panneaux de réglages |
+
+Chaque changement de mode passe en douceur par la posture de repos : aucun saut de consigne n'est envoyé aux servos.
+La fenêtre et le film rejouent la table de consignes telle quelle ; `--fitness` donne la note officielle
+(même évaluateur que les campagnes, limite de vitesse des servos comprise).
 Sur macOS, la fenêtre se lance parfois avec `mjpython -m analysis.voir_v3`.
 
 ## Voir les résultats
 
 | Commande | Effet |
 |---|---|
-| `python -m analysis.voir_resultats` | Tableau des méthodes × graines (recette, vitesse, part faisable) |
-| `python -m analysis.voir_resultats GA_ameliore 3` | Fenêtre 3D de la recette trouvée (méthodes : `GA_encadrants`, `GA_ameliore`, `CMA_ES`, `Marche0_V3`) |
-| `python -m analysis.voir_resultats GA_ameliore 3 --video` | Écrit `films/marche_GA_ameliore_s3.gif` |
+| `python -m analysis.voir_resultats` | Tableaux des méthodes × graines : G1 (marche avant) et GR (rotation, s'il y en a) |
+| `python -m analysis.voir_resultats GA_ameliore 3` | Statistiques de validation, note officielle et règles dépassées, puis fenêtre 3D de la recette trouvée (méthodes : `GA_encadrants`, `GA_ameliore`, `CMA_ES`, `Marche0_V3`, `GA_ameliore_rotation`) |
+| `python -m analysis.voir_resultats GA_ameliore 3 --video` | Écrit `films/marche_GA_ameliore_s3.gif` ; accepte toutes les options de `voir_v3` (monde, affichage, sorties, `--mode`) |
+| `python -m campaigns.run_v3g GR 0,1,2 40` puis `python -m campaigns.validate_g1 gr` | Produit les résultats de rotation (absents pour l'instant) |
 | `python -m analysis.detail_violations` | De combien chaque règle (couple, glissement, levée) est dépassée |
 | `python -m analysis.stats_g1` | Statistiques de la campagne G1 (relit `results/`) → `results/stats_G1.json`, `doc_v3/tab_G1.tex`, `figs/g1_synthese.pdf` |
 | `python -m analysis.fig_g1_conv` | Courbes de convergence → `figs/g1_convergence.pdf` |
