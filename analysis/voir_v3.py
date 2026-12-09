@@ -434,7 +434,7 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
             marq.vider()
             print("robot reinitialise", flush=True)
 
-    with v:
+    try:
         regler_camera(v.cam, d, a.camera, init=True)
         if opt is not None:
             v.opt.flags[:] = opt.flags
@@ -456,9 +456,11 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
                 marq.noter()
                 if journal:
                     journal.noter(etat["t"], etat["mode"])
+            # la fenetre a pu etre fermee (croix) PENDANT le pas de physique ci-dessus : prendre son verrou ou appeler
+            # set_texts sur un viewer detruit fait planter le programme (code 139). On reverifie juste avant d'y toucher.
+            if not v.is_running():
+                break
             with v.lock():
-                # la fenetre a pu etre fermee (croix) depuis le test de la boucle : set_texts ecrirait alors dans un
-                # viewer detruit (plantage natif, code 139). On reverifie sous le verrou avant d'y toucher.
                 if not v.is_running():
                     break
                 v.opt.geomgroup[:] = groupes
@@ -485,6 +487,9 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
             retard = horloge[0] + (etat["t"] - horloge[1]) / etat["vitesse"] - time.time()
             if retard > 0:
                 time.sleep(retard)
+    finally:
+        if v.is_running():         # fermeture par le programme seulement si la fenetre existe encore
+            v.close()
     print(mes.texte(d, etat["t"] - etat["t_mode"], etat["mode"]))
     if journal:
         journal.ecrire()
