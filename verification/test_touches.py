@@ -27,6 +27,7 @@ class FausseFenetre:
     def set_texts(self, t): textes.append(t)
     def sync(self): pass
     def close(self): pass
+    def _sim(self): return self
 
 
 mujoco.viewer = __import__("mujoco.viewer").viewer

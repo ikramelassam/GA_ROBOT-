@@ -24,7 +24,7 @@ Chaque changement de mode passe en douceur par la posture de repos (aucun saut d
 La fenetre et le film rejouent la table de consignes telle quelle (sans la limite de vitesse des servos de sim.evaluate) ;
 --fitness donne la note OFFICIELLE (meme evaluateur que les campagnes, limite de vitesse comprise).
 """
-import argparse, csv, time
+import argparse, csv, threading, time
 from collections import deque
 import numpy as np
 import mujoco
@@ -361,6 +361,36 @@ class Journal:
 
 
 # ------------------------------------------------------------------------------------------------ fenetre
+# --- fermeture sure de la fenetre -------------------------------------------------------------------------------
+# Quand on ferme la fenetre (croix), le fil du viewer MuJoCo appelle simulate.destroy() SANS attendre que notre boucle
+# ait relache son verrou : relacher ou prendre ensuite ce verrou detruit fait planter Python (code 139,
+# « access violation » sur « with v.lock() »). Remede : destroy() attend un verrou Python (GARDE) que la boucle tient
+# chaque fois qu'elle touche au viewer, et marque le viewer comme detruit. Rien ne change dans la simulation.
+GARDE = threading.Lock()
+
+
+def installer_garde_viewer():
+    import mujoco.viewer as mv
+    if getattr(mv._Simulate, "_garde", False):
+        return
+
+    class SimulateGarde(mv._Simulate):
+        _garde = True
+
+        def destroy(self):
+            with GARDE:
+                self.detruit = True
+                super().destroy()
+
+    mv._Simulate = SimulateGarde
+
+
+def viewer_vivant(v):
+    """A appeler en tenant GARDE : vrai si le viewer existe encore et n'est pas en train de se fermer."""
+    sim_ = v._sim()
+    return sim_ is not None and not getattr(sim_, "detruit", False) and v.is_running()
+
+
 def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
     import mujoco.viewer
     a = a or options().parse_args([])
@@ -370,11 +400,14 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
     if L.env is not None:
         print("Monde :", texte_env(L.env))
     touches = deque()                                   # rempli par le viewer, vide par la boucle principale
+    installer_garde_viewer()
     print("Ouverture de la fenetre MuJoCo... (souris : tourner / zoomer ; fermer la fenetre pour arreter)", flush=True)
     print(AIDE_TOUCHES, flush=True)
     t_ouv = time.time()
     try:
+        fils_avant = set(threading.enumerate())
         v = mujoco.viewer.launch_passive(m, d, key_callback=touches.append)
+        fils_viewer = [f for f in threading.enumerate() if f not in fils_avant]     # fil qui dessine la fenetre
     except Exception as e:
         print("ERREUR : la fenetre MuJoCo n'a pas pu s'ouvrir :", repr(e))
         print("Essaie : python -m mujoco.viewer   (si cette commande echoue aussi, le probleme vient d'OpenGL / du pilote video).")
@@ -439,7 +472,7 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
         if opt is not None:
             v.opt.flags[:] = opt.flags
         n_img = 0
-        while v.is_running():
+        while True:                                 # sortie : viewer_vivant() faux (fenetre fermee)
             while touches:
                 traiter(touches.popleft())
             if not etat["pause"]:
@@ -456,30 +489,25 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
                 marq.noter()
                 if journal:
                     journal.noter(etat["t"], etat["mode"])
-            # la fenetre a pu etre fermee (croix) PENDANT le pas de physique ci-dessus : prendre son verrou ou appeler
-            # set_texts sur un viewer detruit fait planter le programme (code 139). On reverifie juste avant d'y toucher.
-            if not v.is_running():
-                break
-            with v.lock():
-                if not v.is_running():
+            with GARDE:                             # le viewer ne peut pas etre detruit pendant ce bloc
+                if not viewer_vivant(v):
                     break
-                v.opt.geomgroup[:] = groupes
-                regler_camera(v.cam, d, a.camera)
-                if marq.actif():
-                    v.user_scn.ngeom = 0
-                    marq.dessiner(v.user_scn)
-                if n_img % 10 == 0:
-                    dp, dyaw, du = mes.valeurs(d, etat["t"] - etat["t_mode"])
-                    v.set_texts([(None, mujoco.mjtGridPos.mjGRID_TOPLEFT,
-                                  "Mode\nTemps simule\nVitesse simulation\nVitesse x (depuis le mode)\nLacet (depuis le mode)",
-                                  f"{etat['mode']}{' (pause)' if etat['pause'] else ''}\n{etat['t']:.1f} s\n"
-                                  f"x{etat['vitesse']:.2f}\n{1000 * dp[0] / du:+.1f} mm/s\n{np.degrees(dyaw) / du:+.2f} deg/s"),
-                                 (None, mujoco.mjtGridPos.mjGRID_BOTTOMLEFT,
-                                  "1 avant  2 arriere  3 rot. gauche  4 rot. droite  0 arret",
-                                  "+/- vitesse  espace pause  R reinit.  C contacts  F forces  T transparent")])
-            if not v.is_running():
-                break
-            v.sync()
+                with v.lock():
+                    v.opt.geomgroup[:] = groupes
+                    regler_camera(v.cam, d, a.camera)
+                    if marq.actif():
+                        v.user_scn.ngeom = 0
+                        marq.dessiner(v.user_scn)
+                    if n_img % 10 == 0:
+                        dp, dyaw, du = mes.valeurs(d, etat["t"] - etat["t_mode"])
+                        v.set_texts([(None, mujoco.mjtGridPos.mjGRID_TOPLEFT,
+                                      "Mode\nTemps simule\nVitesse simulation\nVitesse x (depuis le mode)\nLacet (depuis le mode)",
+                                      f"{etat['mode']}{' (pause)' if etat['pause'] else ''}\n{etat['t']:.1f} s\n"
+                                      f"x{etat['vitesse']:.2f}\n{1000 * dp[0] / du:+.1f} mm/s\n{np.degrees(dyaw) / du:+.2f} deg/s"),
+                                     (None, mujoco.mjtGridPos.mjGRID_BOTTOMLEFT,
+                                      "1 avant  2 arriere  3 rot. gauche  4 rot. droite  0 arret",
+                                      "+/- vitesse  espace pause  R reinit.  C contacts  F forces  T transparent")])
+                v.sync()
             n_img += 1
             if etat["pause"]:
                 time.sleep(0.02)
@@ -488,8 +516,13 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
             if retard > 0:
                 time.sleep(retard)
     finally:
-        if v.is_running():         # fermeture par le programme seulement si la fenetre existe encore
-            v.close()
+        with GARDE:                # fermeture par le programme seulement si la fenetre existe encore
+            if viewer_vivant(v):
+                v.close()
+        # attendre que le fil du viewer ait fini de detruire la fenetre : quitter Python pendant ce temps
+        # (glfw.terminate a la sortie) faisait aussi planter le programme (code 139) APRES la fermeture.
+        for f in fils_viewer:
+            f.join(timeout=10)
     print(mes.texte(d, etat["t"] - etat["t_mode"], etat["mode"]))
     if journal:
         journal.ecrire()
