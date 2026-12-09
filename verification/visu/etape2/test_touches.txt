@@ -1,0 +1,57 @@
+Mode : avant
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+Ouverture de la fenetre MuJoCo... (souris : tourner / zoomer ; fermer la fenetre pour arreter)
+Touches (cliquer d'abord dans la fenetre) :
+  1 avant   2 arriere   3 rotation a gauche   4 rotation a droite   0 arret (posture de repos)
+  + / -  vitesse de la simulation (x1,25 ; pave numerique sur un clavier AZERTY)
+  espace pause   R reinitialiser le robot   souris : tourner / zoomer / deplacer la vue
+Mode : rotation
+Recette {'T': np.float64(4.0), 'beta': np.float64(0.88), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (4.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+-> mode rotation
+-> mode arret
+Mode : avant
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+-> mode avant
+Mode : arriere
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+-> mode arriere
+Mode : rotation_droite
+Recette {'T': np.float64(4.0), 'beta': np.float64(0.88), 'u_lag': np.float64(0.5), 'A': np.float64(-0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (4.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+-> mode rotation_droite
+robot reinitialise
+vitesse de simulation x1.25
+pause
+reprise
+vitesse de simulation x1.00
+vitesse x = +0.0 mm/s | lacet = -2.51 deg/s | derive du centre = 4.7 mm en 9.8 s
+ATTENTION : la fenetre s'est fermee en moins de 3 s. Si tu ne l'as pas fermee toi-meme, essaie : python -m mujoco.viewer   puis, si ca echoue, utilise --video.
+Mode : avant
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+Mode : arriere
+Recette {'T': np.float64(2.0), 'beta': np.float64(0.82), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (2.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+Mode : rotation
+Recette {'T': np.float64(4.0), 'beta': np.float64(0.88), 'u_lag': np.float64(0.5), 'A': np.float64(0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (4.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+Mode : rotation_droite
+Recette {'T': np.float64(4.0), 'beta': np.float64(0.88), 'u_lag': np.float64(0.5), 'A': np.float64(-0.04), 'h': np.float64(0.025), 'dH': np.float64(0.0), 'dR': np.float64(0.0), 'mstar': np.float64(0.01), 'kappa': np.float64(1.0)}
+Duree d'un parcours : 12.0 s (4.00 s par cycle). Le film repete la table en boucle.
+Points inatteignables : 0 sur 2400 (pieds x pas de commande)
+pas de commande joues : 2590 ; plus grand saut de consigne : 2.37 deg (plus grand saut dans les tables de marche elles-memes : 2.37 deg)
+reinitialisations (touche R) aux pas : [2100]
+modes affiches : ['arret', 'arriere', 'avant', 'rotation', 'rotation_droite', 'rotation_droite (pause)']
+BILAN : OK, aucun saut de consigne
