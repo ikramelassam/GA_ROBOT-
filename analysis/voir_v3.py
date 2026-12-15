@@ -567,9 +567,9 @@ def fenetre(x_impose=None, vitesse=1.0, mode="avant", a=None):
 
 
 # ------------------------------------------------------------------------------------------------ film et mesures
-def nom_film(mode):
+def nom_film(mode, ext=".gif"):
     base = "marche_v3" if mode == "avant" else f"marche_v3_{mode}"
-    return base + ("_perimetre.gif" if gait_v3.phases.__name__ == "ph" else ".gif")
+    return base + ("_perimetre" if gait_v3.phases.__name__ == "ph" else "") + ext
 
 
 def video(x_impose=None, fichier=None, fps=20, mode="avant", a=None, filmer=True):
@@ -585,7 +585,10 @@ def video(x_impose=None, fichier=None, fps=20, mode="avant", a=None, filmer=True
     journal = Journal(L, mode) if a.csv else None
     n_pas = len(L.table) if a.duree is None else int(round(a.duree / L.dt_c))
     if filmer:
-        fichier = FILMS / (fichier or nom_film(mode))      # tous les films vont dans films/
+        ext = ".mp4" if getattr(a, "mp4", False) else ".gif"
+        fichier = FILMS / (fichier or nom_film(mode, ext))      # tous les films vont dans films/
+        if fichier.suffix.lower() != ext:
+            fichier = fichier.with_suffix(ext)
         FILMS.mkdir(exist_ok=True)
         import imageio
         larg, haut = a.resolution
@@ -615,7 +618,12 @@ def video(x_impose=None, fichier=None, fps=20, mode="avant", a=None, filmer=True
     if journal:
         journal.ecrire()
     if filmer:
-        imageio.mimsave(str(fichier), frames, duration=1.0 / fps, loop=0)
+        if fichier.suffix.lower() == ".mp4":      # H.264 (imageio-ffmpeg) : lisible par Windows, PowerPoint, navigateurs
+            fps_reel = 1.0 / (every * L.dt_c)     # une image toutes les every*dt_c s simulees : lecture en temps reel
+            imageio.mimsave(str(fichier), frames, fps=fps_reel, codec="libx264", quality=8,
+                            pixelformat="yuv420p", macro_block_size=16)
+        else:
+            imageio.mimsave(str(fichier), frames, duration=1.0 / fps, loop=0)
         print("Ecrit :", fichier, f"({len(frames)} images)")
 
 
@@ -684,7 +692,8 @@ def ajouter_options(p, recette_cli=True):
                    help="suivre le robot (defaut), camera fixe, ou vue de dessus qui suit")
     g = p.add_argument_group("Sorties")
     g.add_argument("--video", action="store_true", help="ecrit un GIF dans films/ au lieu d'ouvrir la fenetre")
-    g.add_argument("--gif", action="store_true", help="identique a --video (pas de MP4 : imageio-ffmpeg n'est pas installe)")
+    g.add_argument("--gif", action="store_true", help="identique a --video")
+    g.add_argument("--mp4", action="store_true", help="ecrit une video MP4 (H.264) au lieu d'un GIF (necessite imageio-ffmpeg)")
     g.add_argument("--fps", type=int, default=20, metavar="N", help="images par seconde du GIF (defaut 20)")
     g.add_argument("--resolution", type=resolution, default=(640, 480), metavar="LxH", help="taille du GIF (defaut 640x480)")
     g.add_argument("--csv", action="store_true", help="ecrit results/trace_<mode>.csv (position, lacet, angles, couples / 20 ms)")
@@ -722,7 +731,7 @@ def lancer(a, x_impose=None, fichier=None):
         x = recette(a.mode, x_impose, genes_cli(a))
         note_officielle(x, a.mode, environnement(a), a.kp, not a.sans_balancement)
         print()
-    if a.video or a.gif:
+    if a.video or a.gif or a.mp4:
         video(x_impose, fichier=fichier, fps=a.fps, mode=a.mode, a=a)
     elif a.mesures:
         video(x_impose, mode=a.mode, a=a, filmer=False)
