@@ -213,7 +213,12 @@ def _wrap(Z, circ):
 
 
 # ---------------------------------------------------------------- CMA-ES
-def cmaes(f, enc, z0, gens=40, pop=24, sigma0=0.2, seed=0, env_sampler=None, pool=None):
+def cmaes(f, enc, z0, gens=40, pop=24, sigma0=0.2, seed=0, env_sampler=None, pool=None, final="best"):
+    """final="best" : recette retenue = meilleure note jamais vue (comportement historique).
+    final="mean" : recette retenue = centre de la loi de recherche (es.mean), conseille par Hansen
+    quand la note est bruitee. Le centre n'est pas evalue : budget inchange."""
+    if final not in ("best", "mean"):
+        raise ValueError(f"final doit valoir 'best' ou 'mean', pas {final!r}")
     import cma
     rng = np.random.default_rng(seed)
     es = cma.CMAEvolutionStrategy(list(z0), sigma0, {"popsize": pop, "seed": seed + 1,
@@ -231,9 +236,12 @@ def cmaes(f, enc, z0, gens=40, pop=24, sigma0=0.2, seed=0, env_sampler=None, poo
         i = int(np.argmax(fit))
         if fit[i] > best_f:
             best_f, best_x = fit[i], enc.decode(Zw[i])
+        mean_x = enc.decode(_wrap(np.asarray(es.mean)[None, :], enc.circular)[0])
+        extra = {"best_seen_x": best_x} if final == "mean" else {}
         hist.append(dict(gen=g, best=best_f, mean=float(np.mean(fit[fit > -50])) if np.any(fit > -50) else -100.0,
                          falls=int(np.sum(fit <= -50)), div=diversity(Zw, enc.circular),
-                         best_x=best_x, nevals=nevals, sigma=es.sigma))
+                         best_x=mean_x if final == "mean" else best_x, mean_x=mean_x,
+                         nevals=nevals, sigma=es.sigma, **extra))
     return hist
 
 

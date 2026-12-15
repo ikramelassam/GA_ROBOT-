@@ -5,7 +5,9 @@ Campagnes CORRIGEES du document 3 (recette V3).
        verification des collisions entre pattes, bornes de F3 (m* >= 10 mm, A <= 120 mm),
        10 graines x 3 methodes (GA des encadrants, GA ameliore, CMA-ES).
   GR : rotation sur place (objectif : vitesse de rotation), 3 graines, GA ameliore.
-Usage : python -m campaigns.run_v3g G1 0,1,...,9 40
+Usage : python -m campaigns.run_v3g G1 0,1,...,9 40 [METHODE1,METHODE2]
+  CMA_ES_centre (CMA-ES, recette finale = centre de la loi) ne tourne que si on la nomme :
+  python -m campaigns.run_v3g G1 0 30 CMA_ES_centre
 """
 from robot.robot_config import KP as KP_REEL
 import os, sys, pickle, time
@@ -83,7 +85,10 @@ def save(name, obj):
         pickle.dump(obj, fh)
 
 
-def run_block(block, seeds, gens):
+OPTIONNELLES = {"CMA_ES_centre"}      # jamais lancees par defaut : le bloc G1 historique reste inchange
+
+
+def run_block(block, seeds, gens, only=None):
     pool = Pool(2, initializer=_init)
     enc = encoding_g()
     x0 = gait_v3.BASE.copy()
@@ -96,6 +101,8 @@ def run_block(block, seeds, gens):
                                                           env_sampler=envs_k2),
                 "GA_ameliore": lambda: ga.ga_ameliore(f_g, enc, z0, gens=gens, seed=seed, pool=pool, env_sampler=envs_k2),
                 "CMA_ES": lambda: ga.cmaes(f_g, enc, z0, gens=gens, seed=seed, pool=pool, env_sampler=envs_k2),
+                "CMA_ES_centre": lambda: ga.cmaes(f_g, enc, z0, gens=gens, seed=seed, pool=pool,
+                                                  env_sampler=envs_k2, final="mean"),
             }
         elif block == "GR":
             xr = gait_v3.BASE_LENTE.copy()    # marche 0 lente (T = 4 s, beta = 0,88) : point de depart faisable en rotation
@@ -103,6 +110,8 @@ def run_block(block, seeds, gens):
             runs = {"GA_ameliore_rotation": lambda: ga.ga_ameliore(f_r, enc, z0, gens=gens, seed=seed, pool=pool,
                                                                    env_sampler=envs_k2)}
         for name, fn in runs.items():
+            if (only is not None and name not in only) or (only is None and name in OPTIONNELLES):
+                continue
             h = fn()
             save(f"{block}_{name}_s{seed}", h)
             print(f"{block} {name} seed {seed}: best {h[-1]['best']:.3f} evals {h[-1]['nevals']} "
@@ -111,4 +120,5 @@ def run_block(block, seeds, gens):
 
 
 if __name__ == "__main__":
-    run_block(sys.argv[1], tuple(int(s) for s in sys.argv[2].split(",")), int(sys.argv[3]))
+    only = sys.argv[4].split(",") if len(sys.argv) > 4 else None
+    run_block(sys.argv[1], tuple(int(s) for s in sys.argv[2].split(",")), int(sys.argv[3]), only)
