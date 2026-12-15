@@ -63,13 +63,14 @@ Toutes les options : `python -m analysis.voir_v3 --help`.
 
 | Commande | Effet |
 |---|---|
-| `python -m analysis.voir_v3` | Fenêtre 3D, marche 0 avant (souris : tourner/zoomer ; fermer = arrêter) |
-| `python -m analysis.voir_v3 --mode rotation` | Rotation sur place à gauche (marche 0 lente : T = 4 s, β = 0,88) ; aussi `arriere`, `rotation_droite` |
+| `python -m analysis.voir_v3` | Fenêtre 3D, marche avant **optimisée** (recette G1 la plus robuste de `results/g1_valid.json`, utilisée par défaut dans tous les modes ; souris : tourner/zoomer ; fermer = arrêter) |
+| `python -m analysis.voir_v3 --marche0` | La marche 0 écrite à la main (T = 2 s ; lente en rotation : T = 4 s, β = 0,88) au lieu de la recette optimisée |
+| `python -m analysis.voir_v3 --mode rotation` | Rotation sur place à gauche (même recette optimisée) ; aussi `arriere`, `rotation_droite` |
 | `python -m analysis.voir_v3 --lent` | Idem, 2× plus lent (ou `--vitesse 0.25` à `2`) |
 | `python -m analysis.voir_v3 --video` | Écrit `films/marche_v3.gif` (`films/marche_v3_<mode>.gif` hors mode avant ; `--fps`, `--resolution 800x600`) |
 | `python -m analysis.voir_v3 --ordre perimetre` | Ordre AvG → ArG → ArD → AvD (au lieu de McGhee-Frank) |
 | `python -m analysis.voir_v3 --recette T beta u_L A h dH dR m* kappa` | Une recette donnée (A, h, dH, dR, m* en mètres) |
-| `python -m analysis.voir_v3 --A 0.06 --h 0.03` | Marche 0 avec un seul gène changé (`--T`, `--beta`, `--A`, `--h` ; m et s) |
+| `python -m analysis.voir_v3 --A 0.06 --h 0.03` | Recette par défaut avec un seul gène changé (`--T`, `--beta`, `--A`, `--h` ; m et s) |
 | `python -m analysis.voir_v3 --sans-souplesse --sans-balancement` | Sans compensation de la souplesse (κ = 0) / sans déplacement du corps |
 | `python -m analysis.voir_v3 --pente 3 --poussee 3 --charge` | Dans un monde perturbé : `--pente DEG`, `--direction-pente DEG`, `--poussee N`, `--decalage-cdm MM MM`, `--zone-morte DEG`, `--charge`, `--frottement MU`, ou `--seed N` (monde tiré comme dans les campagnes) |
 | `python -m analysis.voir_v3 --pas 4 --kp 15 --duree 20` | Pas de temps (ms), raideur des servos simulés, durée du film ou des mesures (s) |
@@ -105,6 +106,23 @@ Sur macOS, la fenêtre se lance parfois avec `mjpython -m analysis.voir_v3`.
 | `python -m analysis.detail_violations` | De combien chaque règle (couple, glissement, levée) est dépassée |
 | `python -m analysis.stats_g1` | Statistiques de la campagne G1 (relit `results/`) → `results/stats_G1.json`, `doc_v3/tab_G1.tex`, `figs/g1_synthese.pdf` |
 | `python -m analysis.fig_g1_conv` | Courbes de convergence → `figs/g1_convergence.pdf` |
+
+## Voir n'importe quelle version (V1, V2, V2.1, V3, optimisées)
+
+`python -m analysis.voir_tout VERSION` avec VERSION = `v1`, `v1_opt`, `v2`, `v2.1`, `v3`, `v3_opt` (accepte toutes les options de `voir_v3`).
+
+| Commande | Effet |
+|---|---|
+| `python -m analysis.voir_tout liste` | Les versions et leurs gènes |
+| `python -m analysis.voir_tout v1` | Fenêtre 3D de la recette V1 des encadrants (touches 1 marche / 0 arrêt) |
+| `python -m analysis.voir_tout v1 --video` | Écrit `films/marche_v1.gif` |
+| `python -m analysis.voir_tout v2 --mesures --fitness` | Mesures + note, sans fenêtre |
+| `python -m analysis.voir_tout v3_opt --methode CMA_ES --graine 0` | Une recette précise de la campagne G1 (défaut : la meilleure) |
+| `python -m analysis.voir_tout v1 --recette 0 2 4 6 1 2 5 6 8 1 1.5 0.03 0.015` | Ses propres gènes (13 pour V1, 10 V2, 12 V2.1, 9 V3) |
+| `python -m analysis.voir_tout tout --video` | Tableau comparatif des 6 versions (mêmes mesures) + un GIF par version (~5 min) |
+
+`v1_opt` = V1 optimisée au tome 1 sur le robot **provisoire**, rejouée telle quelle ; `v2.1` utilise Ax = 10 mm, psix = 0
+(valeurs de démonstration : les recettes V2.1 optimisées du tome 1 ne sont pas sur le disque).
 
 ## Attention
 

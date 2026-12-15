@@ -2,18 +2,21 @@
 [famille : analysis (statistiques, figures, visualisation)]
 
 Usage (depuis la racine du projet) -- toutes les options : python -m analysis.voir_v3 --help
-    python -m analysis.voir_v3                    -> fenetre 3D en direct, marche avant (souris : tourner / zoomer ; fermer = arreter)
-    python -m analysis.voir_v3 --mode rotation    -> rotation sur place a gauche (marche 0 lente : T = 4 s, beta = 0,88)
+    python -m analysis.voir_v3                    -> fenetre 3D en direct, marche avant OPTIMISEE (souris : tourner / zoomer ; fermer = arreter)
+    python -m analysis.voir_v3 --mode rotation    -> rotation sur place a gauche (meme recette optimisee)
+    python -m analysis.voir_v3 --marche0          -> la marche 0 ecrite a la main (T = 2 s ; lente en rotation : T = 4 s, beta = 0,88)
     python -m analysis.voir_v3 --mode arriere     -> marche arriere (A < 0, ordre des pattes inverse dans le temps)
     python -m analysis.voir_v3 --lent             -> la meme chose, 2x plus lent (ou --vitesse 0.5)
     python -m analysis.voir_v3 --video            -> ecrit films/marche_v3.gif (films/marche_v3_<mode>.gif hors mode avant)
     python -m analysis.voir_v3 --ordre perimetre  -> ordre avant G -> arriere G -> arriere D -> avant D (au lieu de McGhee-Frank)
     python -m analysis.voir_v3 --recette T beta u_L A h dH dR m* kappa    (valeurs en s, -, -, m, m, m, m, m, -)
-    python -m analysis.voir_v3 --A 0.06 --h 0.03  -> marche 0 avec un seul gene change (ici A et h, en m)
+    python -m analysis.voir_v3 --A 0.06 --h 0.03  -> recette par defaut avec un seul gene change (ici A et h, en m)
     python -m analysis.voir_v3 --pente 3 --poussee 3 --charge   -> dans un monde perturbe
     python -m analysis.voir_v3 --mesures --fitness              -> sans fenetre : mesures + note officielle et regles depassees
     python -m analysis.voir_v3 --video --csv --contacts --traces-pieds --camera dessus
-Par defaut : la marche 0 de la V3 (gait_v3.BASE), ou la marche 0 lente (gait_v3.BASE_LENTE) en rotation.
+Par defaut : la recette OPTIMISEE de la campagne G1 (results/g1_valid.json : la plus souvent faisable sur les
+50 mondes de test), dans tous les modes. --marche0 : la marche 0 de la V3 (gait_v3.BASE), ou la marche 0 lente
+(gait_v3.BASE_LENTE) en rotation ; c'est aussi le repli si g1_valid.json est absent.
 Exemple (T, beta, u_L du tome 3 ; A, h, m* = valeurs d'essai) :
     python -m analysis.voir_v3 --recette 3.32 0.825 0.46 0.040 0.025 0 0 0.010 1.0
 
@@ -66,12 +69,35 @@ def ordre_perimetre():
     gait_v3.phases = ph
 
 
+MARCHE0 = False          # True (--marche0) : recette par defaut = marche 0 ecrite a la main au lieu de la recette optimisee
+_OPTIMISEE = []          # cache : [x] de la recette optimisee, ou [None] si results/g1_valid.json est absent
+
+
+def recette_optimisee():
+    """Recette V3 OPTIMISEE de la campagne G1 (results/g1_valid.json) : la plus souvent faisable sur les 50 mondes
+    de test, puis la plus rapide (meme choix que voir_tout v3_opt). None si la validation n'a pas ete lancee."""
+    if not _OPTIMISEE:
+        from analysis.voir_tout import meilleure_g1
+        try:
+            x, m, s, _ = meilleure_g1()
+            print(f"Recette par defaut : V3 OPTIMISEE (campagne G1, {m}, graine {s}) ; --marche0 pour la marche 0 ecrite a la main")
+            _OPTIMISEE.append(x)
+        except SystemExit:
+            print("results/g1_valid.json absent : recette par defaut = marche 0 (lancer python -m campaigns.validate_g1 g1)")
+            _OPTIMISEE.append(None)
+    return None if _OPTIMISEE[0] is None else _OPTIMISEE[0].copy()
+
+
 def recette(mode, x_impose=None, genes=None):
-    """Genes de la recette pour un mode : x_impose s'il est donne, sinon la marche 0 (lente en rotation) ;
+    """Genes de la recette pour un mode : x_impose s'il est donne, sinon la recette OPTIMISEE de la campagne G1
+    (la marche 0, lente en rotation, avec --marche0 ou si l'optimisation n'a pas ete validee) ;
     genes = {indice: valeur} remplace des genes un par un (ex. {3: 0.06} pour A = 60 mm)."""
+    x = None
     if x_impose is not None:
         x = np.array(x_impose, float)
-    else:
+    elif not MARCHE0:
+        x = recette_optimisee()
+    if x is None:
         x = (gait_v3.BASE_LENTE if MODES[mode] == "rotation" else gait_v3.BASE).copy()
     for i, val in (genes or {}).items():
         x[i] = val
@@ -614,7 +640,9 @@ def ajouter_options(p, recette_cli=True):
     g = p.add_argument_group("Recette")
     if recette_cli:
         g.add_argument("--recette", nargs=9, type=float, metavar=("T", "beta", "u_L", "A", "h", "dH", "dR", "m*", "kappa"),
-                       help="les 9 genes (s, -, -, m, m, m, m, m, -) ; defaut : marche 0 (lente en rotation)")
+                       help="les 9 genes (s, -, -, m, m, m, m, m, -) ; defaut : recette optimisee de la campagne G1")
+        g.add_argument("--marche0", action="store_true",
+                       help="marche 0 ecrite a la main (gait_v3.BASE ; lente en rotation) au lieu de la recette optimisee")
     g.add_argument("--T", type=float, help="periode du cycle (s), remplace ce seul gene")
     g.add_argument("--beta", type=float, help="facteur de service (0,76 a 0,92), remplace ce seul gene")
     g.add_argument("--A", type=float, help="longueur de pas (m, ex. 0.060), remplace ce seul gene")
@@ -686,6 +714,8 @@ def reglages_lecteur(a):
 
 def lancer(a, x_impose=None, fichier=None):
     """Execute les options : ordre des pattes, puis fenetre / film / mesures, et la note officielle si demandee."""
+    global MARCHE0
+    MARCHE0 = bool(getattr(a, "marche0", False))
     if a.ordre == "perimetre":
         ordre_perimetre()
     if a.fitness:
